@@ -1,0 +1,47 @@
+{
+  "lockers": [
+    {
+      "name": "Unicrypt (UNCX) - UniV2 lockerV2",
+      "chain": "ethereum",
+      "contract": "0x59d7D55DdC58494FbBbca29904f108ece82Ac7FB",
+      "source": "uncx-network GitHub"
+    },
+    {
+      "name": "Unicrypt (UNCX) - UniV2 lockerV2 (Arbitrum)",
+      "chain": "arbitrum",
+      "contract": "0x63F4B2C082B1E0bbA38874567E053800379bF8D7",
+      "source": "uncx-network GitHub"
+    },
+    {
+      "name": "Unicrypt (UNCX) - UniV2 lockerV2 (Polygon)",
+      "chain": "polygon",
+      "contract": "0x939d71ADe0Bf94d3F8cf578413bF2a2f248BF58b",
+      "source": "uncx-network GitHub"
+    },
+    {
+      "name": "Unicrypt (UNCX) - lockerV2 (BSC)",
+      "chain": "bsc",
+      "contract": "0x7229247bD5cf29FA9B0764Aa1568732be024084b",
+      "source": "uncx-network GitHub"
+    },
+    {
+      "name": "Team.Finance - Liquidity Locker",
+      "chain": "multichain",
+      "contract": "0xe2fe530c047f2d85298b07d9333c05737f1435fb",
+      "source": "team.finance"
+    },
+    {
+      "name": "PinkSale - PinkLock (BSC)",
+      "chain": "bsc",
+      "contract": "0x7ee058420e5937496f5a2096f04caa7721cf70cc",
+      "source": "PinkSale / BscScan"
+    },
+    {
+      "name": "PinkSale - PinkLock (Ethereum)",
+      "chain": "ethereum",
+      "contract": "0x71b5759d73262fbb223956913ecf4ecc51057641",
+      "source": "PinkSale / Etherscan"
+    }
+  ]
+}
+

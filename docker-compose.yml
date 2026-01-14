@@ -1,0 +1,124 @@
+# 🐳 DEX-LISTENER Docker Compose
+# Runs all 6 chain instances (MongoDB + Redis remotos)
+# OTIMIZADO: Usa a mesma imagem para todas as chains!
+
+version: '3.8'
+
+services:
+  # ======================
+  # DEX Listeners
+  # ======================
+
+  listener-ethereum:
+    image: dex-listener:latest
+    container_name: dex-listener-eth
+    restart: unless-stopped
+    command: ["--chain", "ethereum", "--mode", "listen", "--log-level", "info"]
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DATABASE=${MONGODB_DATABASE:-lion_tokens}
+      - REDIS_URI=${REDIS_URI}
+      - WSS_ETH=${WSS_ETH}
+      - HTTP_ETH=${HTTP_ETH}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1
+    networks:
+      - dex-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  listener-bsc:
+    image: dex-listener:latest
+    container_name: dex-listener-bsc
+    restart: unless-stopped
+    command: ["--chain", "bsc", "--mode", "listen", "--log-level", "info"]
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DATABASE=${MONGODB_DATABASE:-lion_tokens}
+      - REDIS_URI=${REDIS_URI}
+      - WSS_BSC=${WSS_BSC}
+      - HTTP_BSC=${HTTP_BSC}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1
+    networks:
+      - dex-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  listener-polygon:
+    image: dex-listener:latest
+    container_name: dex-listener-polygon
+    restart: unless-stopped
+    command: ["--chain", "polygon", "--mode", "listen", "--log-level", "info"]
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DATABASE=${MONGODB_DATABASE:-lion_tokens}
+      - REDIS_URI=${REDIS_URI}
+      - WSS_POLYGON=${WSS_POLYGON}
+      - HTTP_POLYGON=${HTTP_POLYGON}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1
+    networks:
+      - dex-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  listener-base:
+    image: dex-listener:latest
+    container_name: dex-listener-base
+    restart: unless-stopped
+    command: ["--chain", "base", "--mode", "listen", "--log-level", "info"]
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DATABASE=${MONGODB_DATABASE:-lion_tokens}
+      - REDIS_URI=${REDIS_URI}
+      - WSS_BASE=${WSS_BASE}
+      - HTTP_BASE=${HTTP_BASE}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1
+    networks:
+      - dex-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  listener-arbitrum:
+    image: dex-listener:latest
+    container_name: dex-listener-arbitrum
+    restart: unless-stopped
+    command: ["--chain", "arbitrum", "--mode", "listen", "--log-level", "info"]
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DATABASE=${MONGODB_DATABASE:-lion_tokens}
+      - REDIS_URI=${REDIS_URI}
+      - WSS_ARBITRUM=${WSS_ARBITRUM}
+      - HTTP_ARBITRUM=${HTTP_ARBITRUM}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1
+    networks:
+      - dex-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  dex-network:
+    driver: bridge
